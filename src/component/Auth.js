@@ -4,7 +4,9 @@ const API_BASE = 'http://localhost:8080';
 
 export default function Auth() {
   const [mode, setMode] = useState('login'); // 'login' or 'register'
-  const [form, setForm] = useState({ userName: '', email: '', password: '' });
+  const [form, setForm] = useState(
+  mode === 'login' ? { userName: '', password: '' } : { userName: '', email: '', password: '' }
+);
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
@@ -35,10 +37,10 @@ export default function Auth() {
       }
 
       if (mode === 'login') {
-        const { token } = await resp.text();
-        localStorage.setItem('jwtToken', token);
-        // Redirect or reload to protected area
-        window.location.href = '/';
+        const token = await resp.text();
+        localStorage.setItem('token', token);
+        // Redirect to products page
+        window.location.href = '/products';
       } else {
         // After register, switch to login
         setMode('login');
